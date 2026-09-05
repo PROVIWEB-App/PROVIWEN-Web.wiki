@@ -1,6 +1,6 @@
 <html>
 <body>
-<!--StartFragment--><html><head></head><body><h1>🔌 API Reference — PROVIWEB Connect</h1><p>Referencia técnica de las interfaces públicas de <strong>PROVIWEB Connect</strong>, el sistema de autenticación y Single Sign-On (SSO) de PROVIWEB.</p><p>Esta página documenta los puntos de integración disponibles para aplicaciones externas y clientes oficiales que desean utilizar <strong>Iniciar sesión con PROVIWEB</strong>.</p><hr><h2>📌 Índice</h2><ul><li><p><a href="https://chatgpt.com/c/6a9bb08c-b438-83e9-bf5d-a8164c8ce137#-descripci%C3%B3n-general">Descripción general</a></p></li><li><p><a href="https://chatgpt.com/c/6a9bb08c-b438-83e9-bf5d-a8164c8ce137#-base-url">Base URL</a></p></li><li><p><a href="https://chatgpt.com/c/6a9bb08c-b438-83e9-bf5d-a8164c8ce137#-authorization-endpoint">Authorization Endpoint</a></p></li><li><p><a href="https://chatgpt.com/c/6a9bb08c-b438-83e9-bf5d-a8164c8ce137#-par%C3%A1metros-de-autorizaci%C3%B3n">Parámetros de autorización</a></p></li><li><p><a href="https://chatgpt.com/c/6a9bb08c-b438-83e9-bf5d-a8164c8ce137#-ejemplo-de-autorizaci%C3%B3n">Ejemplo de autorización</a></p></li><li><p><a href="https://chatgpt.com/c/6a9bb08c-b438-83e9-bf5d-a8164c8ce137#-callback">Callback</a></p></li><li><p><a href="https://chatgpt.com/c/6a9bb08c-b438-83e9-bf5d-a8164c8ce137#-token-endpoint">Token Endpoint</a></p></li><li><p><a href="https://chatgpt.com/c/6a9bb08c-b438-83e9-bf5d-a8164c8ce137#-intercambio-del-c%C3%B3digo">Intercambio del código</a></p></li><li><p><a href="https://chatgpt.com/c/6a9bb08c-b438-83e9-bf5d-a8164c8ce137#-pkce">PKCE</a></p></li><li><p><a href="https://chatgpt.com/c/6a9bb08c-b438-83e9-bf5d-a8164c8ce137#-scopes">Scopes</a></p></li><li><p><a href="https://chatgpt.com/c/6a9bb08c-b438-83e9-bf5d-a8164c8ce137#-c%C3%B3digos-de-autorizaci%C3%B3n">Códigos de autorización</a></p></li><li><p><a href="https://chatgpt.com/c/6a9bb08c-b438-83e9-bf5d-a8164c8ce137#-validaci%C3%B3n-de-clientes">Validación de clientes</a></p></li><li><p><a href="https://chatgpt.com/c/6a9bb08c-b438-83e9-bf5d-a8164c8ce137#-errores">Errores</a></p></li><li><p><a href="https://chatgpt.com/c/6a9bb08c-b438-83e9-bf5d-a8164c8ce137#-flujo-completo">Flujo completo</a></p></li><li><p><a href="https://chatgpt.com/c/6a9bb08c-b438-83e9-bf5d-a8164c8ce137#-recomendaciones-de-seguridad">Recomendaciones de seguridad</a></p></li><li><p><a href="https://chatgpt.com/c/6a9bb08c-b438-83e9-bf5d-a8164c8ce137#-checklist-de-integraci%C3%B3n">Checklist de integración</a></p></li></ul><hr><h1>📖 Descripción general</h1><p><strong>PROVIWEB Connect</strong> proporciona una infraestructura centralizada de autenticación para las aplicaciones que forman parte del ecosistema PROVIWEB.</p><p>El sistema utiliza un flujo basado en:</p><ul><li><p>OAuth 2.0</p></li><li><p>Authorization Code</p></li><li><p>PKCE</p></li><li><p><code inline="">client_id</code></p></li><li><p><code inline="">redirect_uri</code></p></li><li><p><code inline="">state</code></p></li><li><p>Scopes</p></li><li><p>Códigos de autorización de un solo uso</p></li></ul><p>La arquitectura permite que una aplicación delegue la autenticación del usuario a PROVIWEB sin tener que administrar directamente las credenciales principales del usuario.</p><hr><h1>🌐 Base URL</h1><p>La infraestructura pública de PROVIWEB Connect utiliza actualmente:</p><pre><code class="language-text">https://proviweb-d8764-c592e.web.app
+<!--StartFragment--><html><head></head><body><h1>🔌 API Reference — PROVIWEB Connect</h1><p>Referencia técnica de las interfaces públicas de <strong>PROVIWEB Connect</strong>, el sistema de autenticación y Single Sign-On (SSO) de PROVIWEB.</p><p>Esta página documenta los puntos de integración disponibles para aplicaciones externas y clientes oficiales que desean utilizar <strong>Iniciar sesión con PROVIWEB</strong>.</p><hr><h2>📌 Índice</h2><ul><li><p><a href="https://chatgpt.com/c/6a9bb08c-b438-83e9-bf5d-a8164c8ce137#-descripci%C3%B3n-general">Descripción general</a></p></li><li><p><a href="https://chatgpt.com/c/6a9bb08c-b438-83e9-bf5d-a8164c8ce137#-base-url">Base URL</a></p></li><li><p><a href="https://chatgpt.com/c/6a9bb08c-b438-83e9-bf5d-a8164c8ce137#-authorization-endpoint">Authorization Endpoint</a></p></li><li><p><a href="https://chatgpt.com/c/6a9bb08c-b438-83e9-bf5d-a8164c8ce137#-par%C3%A1metros-de-autorizaci%C3%B3n">Parámetros de autorización</a></p></li><li><p><a href="https://chatgpt.com/c/6a9bb08c-b438-83e9-bf5d-a8164c8ce137#-ejemplo-de-autorizaci%C3%B3n">Ejemplo de autorización</a></p></li><li><p><a href="https://chatgpt.com/c/6a9bb08c-b438-83e9-bf5d-a8164c8ce137#-callback">Callback</a></p></li><li><p><a href="https://chatgpt.com/c/6a9bb08c-b438-83e9-bf5d-a8164c8ce137#-token-endpoint">Token Endpoint</a></p></li><li><p><a href="https://chatgpt.com/c/6a9bb08c-b438-83e9-bf5d-a8164c8ce137#-intercambio-del-c%C3%B3digo">Intercambio del código</a></p></li><li><p><a href="https://chatgpt.com/c/6a9bb08c-b438-83e9-bf5d-a8164c8ce137#-pkce">PKCE</a></p></li><li><p><a href="https://chatgpt.com/c/6a9bb08c-b438-83e9-bf5d-a8164c8ce137#-scopes">Scopes</a></p></li><li><p><a href="https://chatgpt.com/c/6a9bb08c-b438-83e9-bf5d-a8164c8ce137#-c%C3%B3digos-de-autorizaci%C3%B3n">Códigos de autorización</a></p></li><li><p><a href="https://chatgpt.com/c/6a9bb08c-b438-83e9-bf5d-a8164c8ce137#-validaci%C3%B3n-de-clientes">Validación de clientes</a></p></li><li><p><a href="https://chatgpt.com/c/6a9bb08c-b438-83e9-bf5d-a8164c8ce137#-errores">Errores</a></p></li><li><p><a href="https://chatgpt.com/c/6a9bb08c-b438-83e9-bf5d-a8164c8ce137#-flujo-completo">Flujo completo</a></p></li><li><p><a href="https://chatgpt.com/c/6a9bb08c-b438-83e9-bf5d-a8164c8ce137#-recomendaciones-de-seguridad">Recomendaciones de seguridad</a></p></li><li><p><a href="https://chatgpt.com/c/6a9bb08c-b438-83e9-bf5d-a8164c8ce137#-checklist-de-integraci%C3%B3n">Checklist de integración</a></p></li></ul><hr><h1>📖 Descripción general</h1><p><strong>PROVIWEB Connect</strong> proporciona una infraestructura centralizada de autenticación para las aplicaciones que forman parte del ecosistema PROVIWEB.</p><p>El sistema utiliza un flujo basado en:</p><ul><li><p>OAuth 2.0</p></li><li><p>Authorization Code</p></li><li><p>PKCE</p></li><li><p><code inline="">client_id</code></p></li><li><p><code inline="">redirect_uri</code></p></li><li><p><code inline="">state</code></p></li><li><p>Scopes</p></li><li><p>Códigos de autorización de un solo uso</p></li></ul><p>La arquitectura permite que una aplicación delegue la autenticación del usuario a PROVIWEB sin tener que administrar directamente las credenciales principales del usuario.</p><hr><h1>🌐 Base URL</h1><p>La infraestructura pública de PROVIWEB Connect utiliza actualmente:</p><pre><code class="language-text">https://proviweb.com
 </code></pre><p>Los principales endpoints son:</p>
 Servicio | Endpoint
 -- | --
@@ -64,7 +64,7 @@ La arquitectura permite que una aplicación delegue la autenticación del usuari
 La infraestructura pública de PROVIWEB Connect utiliza actualmente:
 
 ```text
-https://proviweb-d8764-c592e.web.app
+https://proviweb.com
 ```
 
 Los principales endpoints son:
@@ -79,12 +79,12 @@ Por lo tanto:
 
 ```text
 Authorization:
-https://proviweb-d8764-c592e.web.app/oauth-authorize.html
+https://proviweb.com/oauth-authorize.html
 ```
 
 ```text
 Token:
-https://proviweb-d8764-c592e.web.app/oauth/token
+https://proviweb.com/oauth/token
 ```
 
 ---
@@ -98,7 +98,7 @@ Este endpoint inicia el proceso de autenticación y autorización.
 La aplicación cliente debe enviar al usuario a:
 
 ```text
-https://proviweb-d8764-c592e.web.app/oauth-authorize.html
+https://proviweb.com/oauth-authorize.html
 ```
 
 El usuario podrá:
@@ -134,7 +134,7 @@ Identifica a la aplicación que está solicitando autenticación.
 Ejemplo:
 
 ```text
-client_id=com.israviolink.app
+client_id=com.projectname.app
 ```
 
 El `client_id` debe estar registrado en PROVIWEB Connect.
@@ -232,7 +232,7 @@ PKCE mediante `S256` es obligatorio.
 Una solicitud conceptual puede tener la siguiente estructura:
 
 ```text
-https://proviweb-d8764-c592e.web.app/oauth-authorize.html
+https://projectname/oauth-authorize.html
 ?client_id=com.israviolink.app
 &redirect_uri=proviweb://oauth/callback/app
 &response_type=code
@@ -279,7 +279,7 @@ Endpoint utilizado para intercambiar un código de autorización válido por las
 Endpoint:
 
 ```text
-https://proviweb-d8764-c592e.web.app/oauth/token
+https://projectname/oauth/token
 ```
 
 Método:
@@ -314,7 +314,7 @@ POST /oauth/token
 ```json
 {
   "code": "AUTHORIZATION_CODE",
-  "client_id": "com.israviolink.app",
+  "client_id": "com.projectname.app",
   "redirect_uri": "proviweb://oauth/callback/app",
   "code_verifier": "ORIGINAL_CODE_VERIFIER"
 }
@@ -558,12 +558,12 @@ El flujo completo puede resumirse de la siguiente manera:
 
 Actualmente el ecosistema PROVIWEB contempla clientes oficiales como:
 
-| Aplicación    | `client_id`             | Callback                             |
-| ------------- | ----------------------- | ------------------------------------ |
-| ISRAVIO LINK  | `com.israviolink.app`   | `proviweb://oauth/callback/app`      |
-| ISRAVIO Admin | `com.israviolink.admin` | `israviolink-admin://oauth/callback` |
-| Nunti         | `com.israviolink.nunti` | `proviweb-nunti://oauth/callback`    |
-| Pulso         | `com.israviolink.pulso` | `proviweb-pulso://oauth/callback`    |
+| App| `client_id`         | Callback                             |
+| ---|---------------------| ------------------------------------ | 
+| A  | `com.projectname.a` | `proviweb://oauth/callback/app`      |
+| B  | `com.projectname.b` | `israviolink-admin://oauth/callback` |
+| C  | `com.projectname.c` | `proviweb-nunti://oauth/callback`    |
+| D  | `com.projectname.d` | `proviweb-pulso://oauth/callback`    |
 
 Estos clientes utilizan la misma infraestructura centralizada de PROVIWEB Connect.
 
